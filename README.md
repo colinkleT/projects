@@ -14,7 +14,7 @@ That bot became **Notion Agent**, then **Notion Agent Streamlined**. Around it g
 
 The Telegram and n8n agent has now largely been replaced by **Grok Bot**: a set of specialized AI agents, each with its own job (meet the team in Chapter 4). The n8n workflows didn't retire, though. Many are still live, working behind the scenes as the back end for those agents, as scheduled jobs, and as tools the agents call.
 
-Grok shows up all over the stack. It listens (speech-to-text for voice notes), it talks (text-to-speech for spoken replies and article audio), it does the main processing in the meeting pipeline, it words my When Free replies, and it sorts my outgoing texts.
+Grok is part of a lot of the stack, alongside Claude. It listens (speech-to-text for voice notes), it talks (text-to-speech for spoken replies and article audio), it does the main processing in the meeting pipeline, it words my When Free replies, and it sorts my outgoing texts. There's more on which model does what under Models and tools.
 
 ## The whole thing on one page
 
@@ -183,6 +183,18 @@ A text-message assistant drafts texts in my voice, and nothing goes out until I 
 
 Every good machine has one. Mine holds earlier meeting pipelines, Telegram drafting bots, calendar mirrors, a receipt sorter, and an imported Telegram agent template, archived but not forgotten. Each one taught the next version something, usually the hard way.
 
+## How I built it
+
+Every script in this tour had to be written by someone, and most of the time that someone was me working with an AI coding tool. Which tool changed over time.
+
+**Early on: Claude Code and Grok.** I built the scripts and workflows with a mix of Claude Code and Grok. Some were done in one, some in the other.
+
+**Then: a Developer bot, and Cursor.** When Grok Bot came out, I made a Grok Bot called **Developer** and connected it to my GitHub. It wrote a lot of these scripts as well. I also got a Cursor premium plan, and from there I used Cursor and Grok Bot to build the rest.
+
+**And then: moving in.** I also started moving a lot of the workflows I had in n8n and Telegram onto Grok Bot, because it just made more sense. Instead of one giant workflow trying to be a single assistant, I could have specialized bots, each with its own job. That's the team in the next chapter.
+
+**Next up: Grok Build.** I've downloaded Grok Build, but I haven't explored it as much as I'd like to. I'm excited to dig into it next.
+
 ## Chapter 4: Meet the Grok Bots
 
 **Chief of Staff.** *The morning briefing, minus the motorcade.* It scans my Slack, email and calendar and gives me a readout of what actually needs me.
@@ -205,11 +217,13 @@ Every good machine has one. Mine holds earlier meeting pipelines, Telegram draft
 
 **Rolodex Search and Update Rolodex.** *Old friends, wherever I land.* They help me keep up with friends. When I travel from place to place, they help me know which friends are around and where people are, so I can meet up and catch up with old friends.
 
-**Developer · Software Engineer.** *The one who keeps the lights on.* It builds and maintains the stack, including n8n and the code.
+**Developer · Software Engineer.** *The one who keeps the lights on.* Connected to my GitHub, it builds and maintains the stack, including n8n and the code, and it wrote a lot of the scripts in this tour.
 
-## Where Grok shows up
+## Models and tools
 
-| Area | Grok capability |
+Claude and Grok split the work inside these projects. Claude runs most of the agents, the writing and the picking. Grok handles voice on both ends, plus a few reasoning and sorting jobs:
+
+| Area | Model |
 |---|---|
 | Voice notes in the Notion Agent and Link Agent | Grok speech-to-text |
 | Voice Message replies | Grok text-to-speech |
@@ -218,6 +232,13 @@ Every good machine has one. Mine holds earlier meeting pipelines, Telegram draft
 | Meeting pipeline transcript processing | Grok 4.7 |
 | When Free reply wording | Grok |
 | Text classifier | Grok |
+| Notion Agent routing, writes and research; MCP Hub | Claude Opus 5 (Claude Sonnet on some routes and tools) |
+| Meeting pipeline Notion writes and reply fixes | Claude Opus 4.8 |
+| Email Writer | Claude Opus 5 |
+| MIT Dining digest picker | Claude Opus 5 |
+| Link Agent organizer; Link Chat + Telegram to Reader | Claude Sonnet 5 |
+
+To build the code, I used Claude Code, Grok, Cursor and my Developer Grok Bot.
 
 ---
 
