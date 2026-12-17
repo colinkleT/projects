@@ -1,18 +1,12 @@
-# One bot, one big machine, and a team of Grok Bots
+# What's running now: a team of Grok Bots, with an n8n machine behind them
 
-*How a Telegram bot that texted Notion grew into a sprawling n8n machine, and then split into a team of specialized AI agents.*
+*Specialized AI agents run most of my day, and the n8n, Telegram, Notion and Cloudflare workflows I built along the way work behind them.*
 
 The code behind all of this is private, so consider this the behind-the-scenes tour: what each piece does, what wakes it up, how it works, which models it uses, and what comes out the other end.
 
-## Chapter 1: It started with one Telegram bot
+It started as one Telegram bot that filed things in Notion and grew into a sprawling n8n machine before splitting into a team of Grok Bots. That story, era by era, is on the [history page](HISTORY.md).
 
-In the beginning there was one bot. I'd send it a message in Telegram, typed, spoken as a voice note, or snapped as a photo, and an n8n workflow would figure out what I meant and file it in Notion or look something up.
-
-That bot became **Notion Agent**, then **Notion Agent Streamlined**. Around it grew a crew of helpers: the **MCP Hub**, one toolbox for Notion, calendars, email and Drive; **Drive Reader** and **Drive Writer**; the **Email Writer**; **Voice Message**; and **Attachment Reader**. Somewhere along the way, "one bot" had become a machine with dozens of workflows.
-
-## Chapter 2: Then it became a team
-
-The Telegram and n8n agent has now largely been replaced by **Grok Bot**: a set of specialized AI agents, each with its own job (meet the team in Chapter 4). The n8n workflows didn't retire, though. Many are still live, working behind the scenes as the back end for those agents, as scheduled jobs, and as tools the agents call.
+Today, a set of specialized Grok Bots runs most of my day, each with its own job (meet the team below). The n8n workflows didn't retire, though. Many are still live, working behind the scenes as the back end for those agents, as scheduled jobs, and as tools the agents call.
 
 Grok is part of a lot of the stack, alongside Claude. It listens (speech-to-text for voice notes), it talks (text-to-speech for spoken replies and article audio), it does the main processing in the meeting pipeline, it words my When Free replies, and it sorts my outgoing texts. There's more on which model does what under Models and tools.
 
@@ -66,9 +60,9 @@ flowchart TB
 | Private repositories | 5 of my own, plus the Camel site repository I collaborate on |
 | Lines of code | about 77,000 (cloc, excluding JSON, Markdown, lockfiles and personal data files) |
 
-## Chapter 3: The projects and workflows
+## The projects and workflows
 
-### The original bot, all grown up
+### The Telegram and Notion agent, and its toolbox
 
 [Notion and Telegram agent and MCP Hub write-up](projects/notion-telegram-agent-and-mcp-hub.md)
 
@@ -77,8 +71,6 @@ flowchart TB
 A message lands as text, a voice note or a photo. Voice notes go through **Grok speech-to-text**, and photos are read by Claude vision. If it's an availability question, it's forwarded straight to the When Free Worker. Everything else goes to a router agent, which works out what's being asked and can split one message into several actions.
 
 From there, a writes agent updates Notion, a read-only research agent answers a lookup, a reminder gets scheduled, a follow-up draft gets prepared, or the request is handed to the MCP Hub. Long answers can come back as a voice message. Claude Opus 5 does most of the agent work, with Claude Sonnet on some routes. It can be started from Telegram, or by webhooks from other workflows and email commands.
-
-The earlier **Notion Agent** (90 nodes) is still around but switched off. It used Grok speech-to-text too, plus a mix of Claude and GPT models.
 
 **MCP Hub** (active, 74 nodes). *One toolbox to rule the apps.*
 
@@ -117,7 +109,7 @@ Finally I get a Telegram confirmation. If something's off, I reply with a correc
 
 I ask in the same Telegram chat as always, and the Notion Agent spots the availability request and forwards it to the Worker. The Worker reads my Google Calendars (read-only) and keeps a cached copy of events in Cloudflare D1, refreshed whenever Google reports a change. It applies my scheduling rules, including working hours, buffers, travel and time zones.
 
-The n8n workflow then formats the free windows two ways: a bulleted list and a short prose message. If I reply with a change, **Grok** (grok-4.20 non-reasoning) rewords the answer. An earlier version of this logic lived in Google Apps Script behind n8n and handled time zones when I or the other person were abroad.
+The n8n workflow then formats the free windows two ways: a bulleted list and a short prose message. If I reply with a change, **Grok** (grok-4.20 non-reasoning) rewords the answer.
 
 ### Read with your eyes, listen with your ears
 
@@ -140,8 +132,6 @@ There's one rule I care about: the reading pane and the audio always use the aut
 **MIT Dining Digest** (active, 39 nodes) and **MIT Dining Actions** (active, 20 nodes). *What's actually worth walking for today.*
 
 MIT's dining site blocks automated requests, so a headless browser on GitHub Actions reads the day's menus for five halls and posts them to n8n. At 11am, the digest loads the menus. Halls publish meals as lists of station components, often 200+ entries, so code first removes the things I never eat. Then a picker on Claude Opus 5 writes one short line per hall per meal. The card goes to Telegram, with a weekly summary. The companion actions workflow handles replies.
-
-The schedule used to live on GitHub Actions, but those runs were starting two to five hours late, so the clock moved to n8n.
 
 ### Brain-dump it, and it files it
 
@@ -167,10 +157,6 @@ A text-message assistant drafts texts in my voice, and nothing goes out until I 
 
 **Text classifier** (active, 15 nodes). *Sorting my outgoing texts so the texting assistant can learn my style.* It runs every hour and now uses **Grok**.
 
-### Calendar sync
-
-**MIT Calendar to Google Calendar Mirror** (inactive, 19 nodes) copied events from an MIT calendar feed into Google Calendar on a schedule.
-
 ### Camel
 
 [Camel write-up](projects/camel.md)
@@ -179,23 +165,7 @@ A text-message assistant drafts texts in my voice, and nothing goes out until I 
 - **camel-hub:** a searchable archive of Camel events (from Luma) and Camel emails (from Mailchimp), built with teammates. A daily job inside Postgres syncs both and links each email to the event it promoted.
 - **Camel site:** a Next.js site for Camel, in a repository I collaborate on.
 
-### The graveyard
-
-Every good machine has one. Mine holds earlier meeting pipelines, Telegram drafting bots, calendar mirrors, a receipt sorter, and an imported Telegram agent template, archived but not forgotten. Each one taught the next version something, usually the hard way.
-
-## How I built it
-
-Every script in this tour had to be written by someone, and most of the time that someone was me working with an AI coding tool. Which tool changed over time.
-
-**Early on: Claude Code and Grok.** I built the scripts and workflows with a mix of Claude Code and Grok. Some were done in one, some in the other.
-
-**Then: a Developer bot, and Cursor.** When Grok Bot came out, I made a Grok Bot called **Developer** and connected it to my GitHub. It wrote a lot of these scripts as well. I also got a Cursor premium plan, and from there I used Cursor and Grok Bot to build the rest.
-
-**And then: moving in.** I also started moving a lot of the workflows I had in n8n and Telegram onto Grok Bot, because it just made more sense. Instead of one giant workflow trying to be a single assistant, I could have specialized bots, each with its own job. That's the team in the next chapter.
-
-**Next up: Grok Build.** I've downloaded Grok Build, but I haven't explored it as much as I'd like to. I'm excited to dig into it next.
-
-## Chapter 4: Meet the Grok Bots
+## Meet the Grok Bots
 
 **Chief of Staff.** *The morning briefing, minus the motorcade.* It scans my Slack, email and calendar and gives me a readout of what actually needs me.
 
@@ -242,4 +212,4 @@ To build the code, I used Claude Code, Grok, Cursor and my Developer Grok Bot.
 
 ---
 
-Back to [my GitHub profile](https://github.com/colinkleT).
+See how it got here: the [history of my workflows](HISTORY.md) · Back to [my GitHub profile](https://github.com/colinkleT).
