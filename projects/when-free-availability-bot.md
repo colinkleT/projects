@@ -1,8 +1,8 @@
 # When Free availability bot
 
-*"When am I free?" answered properly.*
+I don't like sending Calendly links. When someone asks when I'm free, I want to send them a clean list of times that work for me without making them go through another scheduling tool or doing the mental math myself.
 
-I ask in Telegram, and back come free times I can forward to someone else as they are. A Cloudflare Worker reads my Google Calendars, applies my scheduling rules, and replies with a bulleted list and a short prose message. It only reads calendars; it never writes to them and never messages anyone but me.
+When Free reads my Google Calendars and applies my own scheduling rules. It takes into account meeting duration, travel time, buffers, time zones and whether the meeting is in person or on Zoom. It returns a bulleted list and a short prose message that's ready to forward. The original Telegram workflow is read-only and doesn't send anything to the other person. I also use a specialized Grok Bot for availability questions and tasks such as filling out scheduling polls.
 
 ## From question to answer
 
@@ -22,7 +22,7 @@ flowchart LR
 
 I send the request in the Telegram chat I already use, and the Notion Agent workflow recognizes availability requests and forwards them to the Worker. The Worker keeps a local copy of my calendar events in Cloudflare D1 and refreshes it whenever Google reports a change.
 
-The rules engine works out the free windows: working hours, buffers around events, travel and time zones. An n8n workflow formats the result into two messages, a bulleted list and a prose version starting with "I'm free". If I reply with a change, such as blocking a day, **Grok** rewords the answer.
+The rules engine calculates free windows that are long enough for the requested meeting, considering working hours, buffers around events, travel time, meeting format and time zones. An n8n workflow formats the result into two messages, a bulleted list and a prose version starting with "I'm free". If I reply with a change, such as blocking a day, **Grok** rewords the answer.
 
 ## Tools and models
 
@@ -38,7 +38,7 @@ The rules engine works out the free windows: working hours, buffers around event
 ## What was hard
 
 - **Time zones.** When I travel, or when the person asking is in a different zone, the working-hours window has to be checked on both clocks.
-- **One bot, two brains.** The Worker shares the Telegram bot with the Notion Agent, without registering a second webhook.
+- **Shared Telegram entry point.** The Worker shares the Telegram bot with the Notion Agent, without registering a second webhook.
 - **Fresh data.** Keeping cached calendar data fresh without polling constantly.
 
 ---

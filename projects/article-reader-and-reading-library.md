@@ -1,10 +1,10 @@
 # Article reader and Reading Library
 
-*Read with your eyes, listen with your ears, same word at the same time.*
+I wanted to keep up with the news and the fields I'm interested in, particularly technology, AI and robotics, without having to spend time every morning finding things to read. I had my Reading Library bot ask me questions to learn my interests. That, along with my ratings of articles, helps it curate a daily mix of news and deeper pieces.
 
-This reader helps me get through articles faster by reading and listening at once. The current word is shown large in the middle of the screen while the article plays as audio in a Grok voice, and the full article sits alongside so I can click any word to jump there. A third pane answers questions about the piece. An iPhone app wraps the same site with lock-screen and AirPods controls and hands-free questions.
+I can trigger the reading workflow through a webhook and open articles in a Grok chat. Often I'm walking to class and would rather listen than look at a screen, so I built an article reader with synchronized text and Grok text-to-speech. The word being spoken is highlighted, and tapping a word jumps the audio to that point. A chat pane lets me ask questions about the article.
 
-The Reading Library is the morning side: a Grok bot posts a daily reading list of headlines, articles and essays, each with a Read link and a Listen link.
+I also built an iPhone app around the reader with background audio, lock-screen and AirPods controls, and hands-free questions. The daily Reading Library gives me both Read and Listen options.
 
 ## How it fits together
 
@@ -27,7 +27,7 @@ Every hour, links are collected from my chats and sorted. Every morning, new pod
 
 **Grok text-to-speech** turns the article into audio, timed so the highlighted word matches the spoken word. The iPhone app adds background audio, lock-screen and AirPods controls, a hands-free mode where spoken questions are answered out loud, and Siri shortcuts.
 
-Each morning the Reading Library bot posts the day's list. Pieces carry over until I finish them. I can mark them done or score them, and low scores hide a piece from the list.
+Each morning the Reading Library bot posts a personalized list. Pieces carry over until I finish them, and I can mark them done, rate them or hide them. That feedback helps the bot learn what I want to read next.
 
 ## The author's words, always
 

@@ -1,12 +1,10 @@
 # Camel
 
-My Camel work in GitHub includes an event report app and a searchable archive of Camel events and emails.
+I built an event reporting app for Camel and helped develop a searchable archive of its events and emails. I also collaborate on the Camel website.
 
-## Camel event report
+## Event reporting
 
-*How did the event actually go? One page, answered.*
-
-A React app that displays a one-page report for a Camel event: attendance, first-time attendees, school and class-year breakdowns, and retention from earlier events.
+A React and TypeScript app turns event attendance data into a one-page report, showing first-time attendance, school and class-year breakdowns, and retention across events.
 
 ```mermaid
 flowchart LR
@@ -14,36 +12,21 @@ flowchart LR
   APP --> RPT[One-page event report with charts]
 ```
 
-- **Tools:** React, TypeScript, Vite, Tailwind CSS.
-- **Scale:** about 650 lines of code.
+**Tools:** React, TypeScript, Vite, Tailwind CSS.
 
-## camel-hub: events and email archive
+## camel-hub
 
-*Built with teammates.*
-
-*Which emails went out about that event? Ask once.*
-
-Camel events go up on Luma, and the emails that promote them go out through Mailchimp. Those two tools don't know about each other. camel-hub puts every Camel event and every Camel mass email in one searchable database, and links each email to the event it promoted.
+Built with teammates, camel-hub combines Camel's Luma events and Mailchimp email campaigns into one searchable archive. A daily Postgres job synchronizes both sources, matches campaigns to the events they promoted and provides ranked search across them.
 
 ```mermaid
 flowchart LR
-  CRON[Daily scheduled job in Postgres] --> SYNC[Sync functions]
-  LUMA[Luma events] --> SYNC
+  LUMA[Luma events] --> SYNC[Daily Postgres sync]
   MC[Mailchimp campaigns] --> SYNC
-  SYNC --> DB[(Postgres: events and email campaigns)]
-  SYNC --> MATCH[Match each campaign to its event]
-  MATCH --> DB
-  DB --> SEARCH[Ranked search across events and emails]
+  SYNC --> DB[(Events and email campaigns)]
+  DB --> SEARCH[Search and event matching]
 ```
 
-Once a day, a scheduled job inside Postgres pulls events from Luma and campaigns from Mailchimp. Postgres makes the API calls itself, so there's no separate server. Matching rules link each email campaign to the event it advertised, and a search function returns ranked results across both, with a highlighted snippet.
-
-- **Tools:** Supabase Postgres, pg_cron, the Postgres HTTP extension, Luma API, Mailchimp API.
-
-### What was hard
-
-- Joining two tools that know nothing about each other.
-- Keeping the sync reliable with no server of its own.
+**Tools:** Supabase Postgres, pg_cron, Postgres HTTP extension, Luma API, Mailchimp API.
 
 ---
 

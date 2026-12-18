@@ -1,8 +1,8 @@
 # MIT Dining digest
 
-*Lunch, decided by 11am.*
+I don't want to look through every MIT dining hall's menu just to decide where to eat. I built a digest that knows my food preferences, reads the menus and sends a short, personalized recommendation to Telegram each day at 11 AM: what to eat and which dining hall to go to.
 
-Every day at 11am, a short card lands on my phone with what's worth getting at each MIT dining hall for lunch and dinner. I read it and decide where to eat.
+I also use food-related automations to place pickup orders and arrange a to-go box when I know I'll miss dinner at my fraternity.
 
 ## From menu to card
 
@@ -18,9 +18,9 @@ flowchart LR
   C --> WK[Weekly summary]
 ```
 
-MIT's dining site blocks automated requests, so a headless browser on GitHub Actions reads the day's menus for five halls and posts them to n8n, which stores them.
+The menu collector was built to read the daily menus for five halls with a headless browser on GitHub Actions and pass them to n8n for storage.
 
-At 11am, n8n loads the menus. Halls publish meals as lists of station components, often 200+ entries like "white rice" and "ketchup", so code removes stations and items I never eat before the model sees them. The picker, on Claude Opus 5, writes one line per hall per meal naming two to four things worth going for. Then the card goes to Telegram.
+At 11 AM, n8n loads the menus. Dining halls publish long lists of station components, often more than 200 entries. The workflow filters out stations and items I don't eat before passing the data to the model. The picker writes a concise recommendation for each hall and meal, then sends the finished card to Telegram.
 
 ## Tools and models
 
@@ -35,7 +35,7 @@ At 11am, n8n loads the menus. Halls publish meals as lists of station components
 
 ## What was hard
 
-- Getting past the dining site's bot protection.
+- Keeping menu collection reliable as the site and browser dependencies change.
 - Turning long lists of station components into a few named dishes.
 - Making the daily card arrive on time.
 

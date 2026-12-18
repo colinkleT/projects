@@ -1,10 +1,8 @@
 # Notion and Telegram agent, and MCP Hub
 
-*The original bot, all grown up.*
+In the summer of 2025, I started experimenting with Telegram bots and Zapier to make adding to-dos to Notion easier. That idea eventually grew into this n8n-powered assistant, which takes text, voice notes and photos and can update Notion, look things up, set reminders or use the MCP Hub to work across other apps.
 
-This is the personal assistant I talk to in Telegram. I send a typed message, a voice note or a photo, and it files things into Notion, looks things up, sets reminders, drafts follow-ups, or hands the request to the MCP Hub. The MCP Hub is one tool server that gives agents access to Notion, calendars, email, Google Drive and more, and it asks before doing anything that affects other people.
-
-This Telegram, n8n and Notion agent is where my automation stack started. Much of my day-to-day work has since moved to Grok Bot, a set of specialized AI agents, but these workflows are still live.
+The MCP Hub provides shared tools for Notion, calendars, email, Google Drive and more. Calendar changes involving other people require approval. Much of my day-to-day work has since moved to Grok Bot, but these workflows still power parts of the broader stack.
 
 ## From message to action
 
@@ -32,7 +30,7 @@ A Telegram message arrives. Voice notes are transcribed with **Grok speech-to-te
 
 Depending on the route, a writes agent updates Notion, a read-only research agent answers a lookup, a reminder is scheduled, or a follow-up draft is prepared. Requests that need other apps go to the MCP Hub, which exposes dozens of tools: Notion search and edits, calendar reads, reading email across Gmail and Outlook, Drive search, reading and writing, email drafts, and web search.
 
-Calendar changes that involve other people wait for my approval on a Telegram card before they run. Long answers can be turned into a voice message with **Grok text-to-speech**.
+Calendar changes that involve other people wait for my approval on a Telegram card before they run. Long answers can also be delivered as a voice message with **Grok text-to-speech**.
 
 ## Tools and models
 
